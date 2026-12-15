@@ -33,12 +33,12 @@
 <iframe id="app" title="Pesquisa Mangos+" allow="clipboard-write"></iframe>
 <script>
   // Endereço /exec do Google Apps Script
-  var APP = "__EXEC_URL__";
+  var APP = "https://script.google.com/macros/s/AKfycbyHZPuIE46tEMtPdE9k8AK-WfEosxOCVVZKSHr6H6RJKxHOhvcoCFDLvN9T2roTsGfD7g/exec";
   // Repassa parâmetros do link (ex.: ?parceiro=...) para o app
   if (APP.indexOf("https://script.google.com/") === 0) {
     document.getElementById("app").src = APP + location.search;
   }
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=__EXEC_URL__"></noscript>
+<noscript><meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbyHZPuIE46tEMtPdE9k8AK-WfEosxOCVVZKSHr6H6RJKxHOhvcoCFDLvN9T2roTsGfD7g/exec"></noscript>
 </body>
 </html>
