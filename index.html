@@ -176,6 +176,8 @@ const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR 
 const LIVE=!!(window.google&&google.script&&google.script.run);
 /* A pesquisa nunca rola por inteiro (so a lista dentro de cada tela): o topo fica sempre visivel */
 addEventListener('scroll',()=>{if(scrollX||scrollY)scrollTo(0,0)},{passive:true});
+/* TECLADO_IPHONE: a pesquisa acompanha a area visivel (encolhe quando o teclado abre) e o campo digitado vai para o centro, sem ficar atras do teclado */
+(function(){const vv=window.visualViewport,ph=document.getElementById('phone');if(!ph)return;function fit(){if(!vv||matchMedia('(min-width:600px)').matches){ph.style.height='';return}ph.style.height=Math.round(vv.height)+'px';if(scrollX||scrollY)scrollTo(0,0)}if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}addEventListener('focusin',function(e){const t=e.target;if(t&&t.matches&&t.matches('input,select,textarea'))setTimeout(function(){t.scrollIntoView({block:'center',behavior:'smooth'})},350)});fit()})();
 const A={},esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=document.getElementById('stage'),bars=document.getElementById('bars'),prize=document.getElementById('prize');
 let i=0,won=0,cur=null,busy=false;
