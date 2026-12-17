@@ -165,13 +165,14 @@ const S=[
  {k:'win',n:0,f:0},
  {k:'q',f:1,id:'produtos',kick:'O que você quer',l:'Quais créditos você quer oferecer?',sub:'Toque em quantos quiser. Estamos sempre buscando novos produtos para a sua loja.',multi:1,all:'Todos',o:['INSS','CLT','FGTS','Conta de energia','Cartão de crédito','Microcrédito Mangos (em breve)','Todos']},
  {k:'win',n:1,f:1},
- {k:'q',f:1,id:'acesso',kick:'O que você quer',l:'Como seria melhor o acesso na sua loja?',o:['Um login para cada vendedor','Um login para a loja toda','Um login do dono, que repassa','Trabalho sozinho']},
+ {k:'q',f:1,id:'acesso',kick:'Sua loja',l:'Na sua loja, quem atende os clientes no dia a dia?',o:['Só eu','Eu e mais 1 ou 2 pessoas','Uma equipe de 3 ou mais vendedores']},
  {k:'win',n:2,f:1},
- {k:'q',id:'incentivo',f:1,kick:'O que você quer',l:'O que mais te atrai na parceria?',sub:'Toque em quantos quiser.',multi:1,o:['Ganhar por contrato pago','Premiação em campanhas','Vender mais na loja','Simulação rápida no celular','Suporte e treinamento']},
+ {k:'q',id:'incentivo',f:1,kick:'O que você quer',l:'O que seria mais interessante para você na nossa nova parceria?',sub:'Toque em quantos quiser.',multi:1,o:['Vender mais na loja','Simulação rápida no celular','Premiação em campanhas','Ganhar por contrato pago','Suporte e treinamento para começar']},
  {k:'win',n:3,f:1},
  {k:'form',f:2},
  {k:'end',f:2}
 ];
+const FUNCOES=['Dono(a) da loja','Gerente','Vendedor(a)','Parceiro(a) autônomo, trabalho sozinho'];
 const UFS='AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ');
 const LIVE=!!(window.google&&google.script&&google.script.run);
 /* A pesquisa nunca rola por inteiro (so a lista dentro de cada tela): o topo fica sempre visivel */
@@ -192,6 +193,7 @@ function html(s){
  if(s.k==='form')return `<div class="kick">Último passo</div><h2>Garanta seu acesso antecipado</h2><p class="sub">Sua consultora Mangos+ vai usar esses dados para liberar seu acesso.</p>
  <div class="fld"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" value="${esc(A.nome||'')}"></div>
  <div class="fld"><label for="zap">WhatsApp que você usa na loja</label><input id="zap" type="tel" inputmode="numeric" placeholder="(11) 98765-4321" value="${esc(A.whatsapp||'')}"><div class="hint">Vai ser o seu login na plataforma.</div></div>
+ <div class="fld"><label for="fun">Sua função</label><select id="fun"><option value="">Escolha</option>${FUNCOES.map(u=>`<option${A.funcao===u?' selected':''}>${u}</option>`).join('')}</select></div>
  <div class="fld"><label for="emp">Empresa onde você trabalha</label><input id="emp" autocomplete="organization" value="${esc(A.empresa||'')}"></div>
  <div class="row"><div class="fld"><label for="cid">Cidade</label><input id="cid" value="${esc(A.cidade||'')}"></div><div class="fld"><label for="uf">UF</label><select id="uf"><option value=""></option>${UFS.map(u=>`<option${A.uf===u?' selected':''}>${u}</option>`).join('')}</select></div></div>
  <div class="e" id="fe"></div><div class="grow"></div><button class="cta" id="send">Liberar minhas vantagens</button><button class="ghost" data-back>Voltar</button>`;
@@ -218,9 +220,9 @@ function wire(el){const s=S[i];
  if(s.k==='form'){const z=el.querySelector('#zap');z.oninput=()=>z.value=mask(z.value);
   el.querySelector('#send').onclick=()=>{const g=id=>el.querySelector('#'+id).value.trim();
    const d=g('zap').replace(/\D/g,''),fe=el.querySelector('#fe');
-   if(!g('nome')||!g('emp')||!g('cid')||!g('uf')){fe.textContent='Preencha todos os campos para liberar.';return}
+   if(!g('nome')||!g('fun')||!g('emp')||!g('cid')||!g('uf')){fe.textContent='Preencha todos os campos para liberar.';return}
    if(d.length<10){fe.textContent='Confira o WhatsApp com DDD.';return}
-   Object.assign(A,{nome:g('nome'),whatsapp:g('zap'),empresa:g('emp'),cidade:g('cid'),uf:g('uf')});
+   Object.assign(A,{nome:g('nome'),whatsapp:g('zap'),funcao:g('fun'),empresa:g('emp'),cidade:g('cid'),uf:g('uf')});
    if(!LIVE){go(i+1);return}
    const bt=el.querySelector('#send');bt.disabled=true;bt.textContent='Enviando…';fe.textContent='';
    google.script.run.withSuccessHandler(()=>go(i+1)).withFailureHandler(()=>{bt.disabled=false;bt.textContent='Liberar minhas vantagens';fe.textContent='Não deu para enviar. Confira a internet e toque de novo.'}).salvar(A)}}
